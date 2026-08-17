@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grounded-3gpp-rag"
+version = "0.1.0"
+description = "Fail-closed, release-aware RAG pipeline for 3GPP specifications"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.27"]
+test = ["pytest>=8"]
+models = ["sentence-transformers>=3.0", "transformers>=4.45", "torch>=2.2"]
+
+[project.scripts]
+rag3gpp-ingest = "rag3gpp.ingestion:main"
+rag3gpp-eval = "rag3gpp.evaluation:main"
+rag3gpp-serve = "rag3gpp.api:main"
+rag3gpp-fetch = "rag3gpp.corpus:main"
+rag3gpp-index = "rag3gpp.storage:main"
+rag3gpp-audit = "rag3gpp.audit:main"
+
+[tool.setuptools.packages.find]
+include = ["rag3gpp*"]
+
+[tool.setuptools.package-data]
+rag3gpp = ["static/*"]

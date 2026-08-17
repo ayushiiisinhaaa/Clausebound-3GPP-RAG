@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clausebound — grounded 3GPP answers</title>
+  <meta name="description" content="Release-aware 3GPP specification retrieval with claim-level citations.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="mark" aria-hidden="true">§</div>
+      <div><h1>Clausebound</h1><p>Grounded answers from versioned 3GPP specifications</p></div>
+      <span class="status" id="runtime-status"><i></i> Checking service</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">RETRIEVAL • VERIFICATION • EVIDENCE</p>
+      <h2>Ask the specification.<br><em>Inspect every claim.</em></h2>
+      <p>Answers are assembled only from retrieved clauses. Weak evidence produces a visible refusal—not a guess.</p>
+    </section>
+
+    <section id="conversation" class="conversation" aria-live="polite">
+      <article class="answer welcome">
+        <span class="label">READY</span>
+        <p>Try “Which message starts RRC connection establishment?” or pin a release for precise results.</p>
+      </article>
+    </section>
+
+    <form id="ask-form" class="composer">
+      <label class="sr-only" for="query">Question about a 3GPP specification</label>
+      <textarea id="query" rows="2" maxlength="2000" placeholder="Ask about a procedure, interface, IE, or message…" required></textarea>
+      <div class="controls">
+        <label>Release
+          <select id="release"><option value="auto">Latest available</option><option>18</option><option>17</option><option>16</option><option>15</option></select>
+        </label>
+        <label>Spec filter <input id="spec" inputmode="decimal" pattern="(?:TS|TR)?\s*\d{2}[.\s]?\d{3}" placeholder="e.g. 23.501"></label>
+        <label>Access token <input id="access-token" type="password" autocomplete="current-password" placeholder="Production only"></label>
+        <button type="submit">Retrieve answer <span>→</span></button>
+      </div>
+    </form>
+    <p class="footnote" id="corpus-scope">Every returned factual sentence is checked against its cited source.</p>
+  </main>
+
+  <dialog id="source-dialog">
+    <button class="close" aria-label="Close source">×</button>
+    <p class="eyebrow" id="source-citation"></p><h3 id="source-title"></h3><pre id="source-text"></pre>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

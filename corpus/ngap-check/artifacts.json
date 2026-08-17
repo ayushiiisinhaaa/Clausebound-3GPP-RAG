@@ -1,0 +1,10 @@
+[
+  {
+    "spec_number": "38.413",
+    "release": 16,
+    "version": "16.18.0",
+    "archive_url": "https://www.3gpp.org/ftp/Specs/archive/38_series/38.413/38413-gi0.zip",
+    "sha256": "b004072805f25c57ef8abac49c640acb4f98f38f73af3d0d00643b54d8fb4fcb",
+    "docx_path": "corpus\\ngap-check\\documents\\rel-16\\38413-gi0.docx"
+  }
+]

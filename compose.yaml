@@ -1,0 +1,42 @@
+services:
+  clausebound:
+    build: .
+    ports: ["8080:8080"]
+    volumes:
+      - ./.models:/models:ro
+      - ./corpus/3gpp:/app/corpus/3gpp:ro
+      - ./data:/app/data:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    restart: unless-stopped
+
+  clausebound-production:
+    profiles: ["production"]
+    build: .
+    ports: ["8080:8080"]
+    env_file: .env
+    environment:
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ./.models:/models:ro
+      - ./corpus/3gpp:/app/corpus/3gpp:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    restart: unless-stopped
+    command:
+      - python
+      - -m
+      - rag3gpp.api
+      - --production
+      - --chunks
+      - corpus/3gpp/chunks.jsonl
+      - --extra-chunks
+      - corpus/3gpp/diagram_chunks.jsonl
+      - --glossary
+      - corpus/3gpp/chunks.glossary.json
+      - --index-db
+      - corpus/3gpp/index.diagrams.bge.sqlite3
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"

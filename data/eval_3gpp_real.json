@@ -1,0 +1,752 @@
+[
+  {
+    "id": "real-001",
+    "question": "According to TS 23.501, what is specified about Network Functions and entities?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.501 §4.2.2, Rel-18]"
+    ],
+    "evidence_excerpt": "The 5G System architecture consists of the following network functions (NF):\n-\tAuthentication Server Function (AUSF).\n-\tAccess and Mobility Management Function (AMF).\n-\tData Network (DN), e.g. operator services, Internet access or 3rd party services.\n-\tUnstructured Data Storage Function (UDSF).\n-\tNetwork Exposure Function (NEF).\n-\tNetwork Repository Function (NRF).\n-\tNetwork Slice Admission Control Function (NSACF).\n-\tNetwork Slice-specific and SNPN Authentication and Authorization Function (NSSAAF).\n-\tNetwork Slice Selection Function (NSSF).\n-\tPolicy Control Function (PCF).\n-\tSession Management Function (SMF).\n-\tUnified Data Management (UDM).\n-\tUnified Data Repository (UDR).\n-\tUser Plane Function (UPF).\n-\tUE radio Capability Management Function (UCMF).\n-\tApplication Function (AF).\n-\tUser Equipment (UE).\n-\t(Radio) Access Network ((R)AN).\n-\t5G-Equipment Identity Register (5G-EIR).\n-\tNetwork Data Analytics Function (NWDAF).\n-\tCHarging Function (CHF).\n-\tTime Sensitive Networking AF (TSN AF).\n-\tTime Sensitive Communication and Time Synchronization Function (TSCTSF).\n-\tData Collection Coordination Function (DCCF).\n-\tAnalytics Data Repository Function (ADRF).\n-\tMessaging Framework Adaptor Function (MFAF).\n-\tNon-Seamless WLAN Offload Function (NSWOF).\nNOTE:\tThe functionalities provided by DCCF and/or ADRF can also be hosted by an NWDAF.\n-\tEdge Application Server Discovery Function (EASDF).\nThe 5G System architecture also comprises the following network entities:\n-\tService Communication Proxy (SCP).\n-\tSecurity Edge Protection Proxy (SEPP).\nThe functional descriptions of these Network Functions and entities are specified in clause 6.\n-\tNon-3GPP InterWorking Function (N3IWF).\n-\tTrusted Non-3GPP Gateway Function (TNGF).\n-\tWireline Access Gateway Function (W-AGF).\n-\tTrusted WLAN Interworking Function (TWIF).",
+    "source_sha256": "800fb58a2a3a8c3eeac7084497de566fc730808923d8eea61b84d2555360debe",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-002",
+    "question": "According to TS 23.502, what is specified about General Registration?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.502 §4.2.2.2.2, Rel-18]"
+    ],
+    "evidence_excerpt": "When the Establishment cause is associated with priority services (e.g. MPS, MCS), the AMF includes a Message Priority header to indicate priority information. Other NFs relay the priority information by including the Message Priority header in service-based interfaces, as specified in TS 29.500 [17].\nThe RAT Type the UE is using is determined (see clause 4.2.2.2.1) and based on it the AMF determines whether the UE is performing Inter-RAT mobility to or from NB-IoT. If the AMF receives the LTE M indication, then it considers that the RAT Type is LTE-M and stores the LTE-M Indication in UE Context.\nIf a UE includes a Preferred Network Behaviour, this defines the Network Behaviour the UE supports and is expecting to be available in the network as defined in clause 5.31.2 of TS 23.501 [2].\nIf the UE has included the Preferred Network Behaviour and what the UE indicated it supports in Preferred Network Behaviour is incompatible with the network support, the AMF shall reject the Registration Request with an appropriate cause value (e.g. one that avoids retries on this PLMN).\nIf there is a Service Gap timer running in the UE Context in AMF for the UE and Follow-on Request indication or Uplink data status is included in the Registration Request message, the AMF shall ignore the Follow-on Request indication and Uplink data status and not perform any of the actions related to the status.\nIf the UE has included a UE Radio Capability ID in step 1 and the AMF supports RACS, the AMF stores the Radio Capability ID in UE context.\nFor NR satellite access, the AMF may verify the UE location and determine whether the PLMN is allowed to operate at the UE location, as described in clause 5.4.11.4 of TS 23.501 [2]. If the UE receives a Registration Reject message with cause value indicating that the PLMN is not allowed to operate at the present UE location, the UE shall attempt to select a PLMN as specified in TS 23.122 [22].",
+    "source_sha256": "0f24045c49ddf710fb91e51ec74d070cfd13d1e9bafc07809d7e87eae6a61ce8",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-003",
+    "question": "According to TS 24.501, what is specified about UE's usage setting?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 24.501 §4.3.1, Rel-18]"
+    ],
+    "evidence_excerpt": "The UE's usage setting defined in 3GPP TS 24.301 [15] applies to voice capable UEs in 5GS and indicates whether the UE has preference for voice services over data services or vice-versa, where:\na)\tvoice services include IMS voice; and\nb)\tdata services include any kind of user data transfer without a voice media component.\nThe UE's usage setting can be set to:\na)\t\"voice centric\"; or\nb)\t\"data centric\".\nIf the UE is capable of S1 mode, there is a single UE's usage setting at the UE which applies to both 5GS and EPS.",
+    "source_sha256": "61c7973bbb47db999cbe249526c8542de1856b1bf3e91ee9552c7b14a3ede306",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-004",
+    "question": "According to TS 29.518, what is specified about Service Description?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 29.518 §5.2.1, Rel-18]"
+    ],
+    "evidence_excerpt": "This service enables an NF to communicate with the UE through N1 NAS messages or with the AN (both UE and non UE specific). The service operations defined below allow the NF to communicate with the UE and the AN. The following are the key functionalities of this NF service.\n-\tProvide service operations for transporting N1 messages to the UE;\n-\tAllow NFs to subscribe and unsubscribe for notifications of specific N1 messages from the UE;\n-\tAllow NFs to subscribe and unsubscribe for notifications about specific information from AN;\n-\tProvide service operations for initiating N2 messages towards the AN;\n-\tSecurity Context Management; and\n-\tUE information management and transfer (including its security context).",
+    "source_sha256": "aa2789dac49d4f52e56fcc9d04277a5122a40fdf4c22faf877a7832f844daae1",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-005",
+    "question": "According to TS 33.501, what is specified about Security domains?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 33.501 §4.1, Rel-18]"
+    ],
+    "evidence_excerpt": "The figure illustrates the following security domains:\n-\tNetwork access security (I): the set of security features that enable a UE to authenticate and access services via the network securely, including the 3GPP access and Non-3GPP access, and in particularly, to protect against attacks on the (radio) interfaces. In addition, it includes the security context delivery from SN to AN for the access security.\n-\tNetwork domain security (II): the set of security features that enable network nodes to securely exchange signalling data and user plane data.\n-\tUser domain security (III): the set of security features that secure the user access to mobile equipment.\n-\tApplication domain security (IV): the set of security features that enable applications in the user domain and in the provider domain to exchange messages securely. Application domain security is out of scope of the present document.\n-\tSBA domain security (V): the set of security features that enables network functions of the SBA architecture to securely communicate within the serving network domain and with other network domains . Such features include network function registration, discovery, and authorization security aspects, as well as the protection for the service-based interfaces. SBA domain security is a new security feature compared to TS 33.401 [10].\n-\tVisibility and configurability of security (VI): the set of features that enable the user to be informed whether a security feature is in operation or not.\nNOTE:\tThe visibility and configurability of security is not shown in the figure.",
+    "source_sha256": "a8ec810ac74e6cfeb2edebc1678c22d66519fa0e26ab7207c72e9682a4cb2eb3",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-006",
+    "question": "According to TS 38.331, what is specified about UE states and state transitions including inter RAT?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.331 §4.2.1, Rel-18]"
+    ],
+    "evidence_excerpt": "-\tProvides channel quality and feedback information;\n-\tPerforms neighbouring cell and/or L2 U2N relay measurements and measurement reporting;\n-\tAcquires system information;\n-\tPerforms immediate MDT measurement together with available location reporting;\n-\tIf configured by upper layers for MBS broadcast reception, acquires MCCH change notification and MBS broadcast control information and data.",
+    "source_sha256": "a3aa4d812e2da4bcda80258f1c4a0edd0942a85a6be76bb29fd2ea7713a5aa39",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-007",
+    "question": "According to TS 38.413, what is specified about Procedure Specification Principles?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.413 §4.1, Rel-18]"
+    ],
+    "evidence_excerpt": "The principle for specifying the procedure logic is to specify the functional behaviour of the terminating node exactly and completely. Any rule that specifies the behaviour of the originating node shall be possible to be verified with information that is visible within the system.\nThe following specification principles have been applied for the procedure text in clause 8:\n-\tThe procedure text discriminates between:\n1)\tFunctionality which \"shall\" be executed\nThe procedure text indicates that the receiving node \"shall\" perform a certain function Y under a certain condition. If the receiving node supports procedure X but cannot perform functionality Y requested in the REQUEST message of a Class 1 EP, the receiving node shall respond with the message used to report unsuccessful outcome for this procedure, containing an appropriate cause value.\n2)\tFunctionality which \"shall, if supported\" be executed\nThe procedure text indicates that the receiving node \"shall, if supported,\" perform a certain function Y under a certain condition. If the receiving node supports procedure X, but does not support functionality Y, the receiving node shall proceed with the execution of the EP, possibly informing the requesting node about the not supported functionality.\n-\tAny required inclusion of an optional IE in a response message is explicitly indicated in the procedure text. If the procedure text does not explicitly indicate that an optional IE shall be included in a response message, the optional IE shall not be included. For requirements on including Criticality Diagnostics IE, see clause 10.",
+    "source_sha256": "bb3f2fafc849b271a40cb871cb3db4ad477752105a81286540a4e0511032df78",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-008",
+    "question": "According to TS 23.501, what is specified about Roaming reference architectures?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.501 §4.2.4, Rel-18]"
+    ],
+    "evidence_excerpt": "Operators can deploy UPFs supporting the Inter PLMN UP Security (IPUPS) functionality at the border of their network to protect their network from invalid inter PLMN N9 traffic in home routed roaming scenarios. The UPFs supporting the IPUPS functionality in VPLMN and HPLMN are controlled by the V-SMF and the H-SMF of that PDU Session respectively. A UPF supporting the IPUPS functionality terminates GTP-U N9 tunnels. The SMF can activate the IPUPS functionality together with other UP functionality in the same UPF, or insert a separate UPF for the IPUPS functionality in the UP path (which e.g. may be dedicated to be used for IPUPS functionality). Figure 4.2.4-9 depicts the home routed roaming architecture where a UPF is inserted in the UP path for the IPUPS functionality. Figure 4.2.4-3 depicts the home routed roaming architecture where the two UPFs perform the IPUPS functionality and other UP functionality for the PDU Session.\nNOTE 12:\tOperators are not prohibited from deploying the IPUPS functionality as a separate Network Function from the UPF, acting as a transparent proxy which can transparently read N4 and N9 interfaces. However, such deployment option is not specified and needs to take at least into account very long lasting PDU Sessions with infrequent traffic and Inter-PLMN handover.\nThe IPUPS functionality is specified in clause 5.8.2.14 and TS 33.501 [29].",
+    "source_sha256": "800fb58a2a3a8c3eeac7084497de566fc730808923d8eea61b84d2555360debe",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-009",
+    "question": "According to TS 23.502, what is specified about Registration with AMF re-allocation?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.502 §4.2.2.2.3, Rel-18]"
+    ],
+    "evidence_excerpt": "The NRF replies with the list of potential target AMF(s). The NRF may also provide the details of the services offered by the candidate AMF(s) along with the notification end-point for each type of notification service that the selected AMF had registered with the NRF, if available. As an alternative, it provides a list of potential target AMFs and their capabilities and optionally, additional selection rules. Based on the information about registered NFs and required capabilities, a target AMF is selected by the initial AMF.\nIf the security association has been established between the UE and initial AMF, to avoid a registration failure, the initial AMF shall forward the NAS message to the target AMF by executing step 7(A).\nNOTE 2:\tThe security context in the initial AMF is not transferred to the target AMF if initial AMF forward the NAS message to the target AMF via (R)AN. In this case the UE rejects the NAS message sent from target AMF as the security context in the UE and target AMF are not synchronized.\nNOTE 3:\tNetwork slice isolation cannot be completely maintained in case the AMF reallocation is executed by step 7(A).\nIf the initial AMF is not part of the target AMF Set and is not able to get a list of candidate AMF(s) by querying the NRF with the target AMF Set (e.g. the NRF locally pre-configured on AMF does not provide the requested information, the query to the appropriate NRF provided by the NSSF is not successful, or the initial AMF has knowledge that the initial AMF is not authorized as serving AMF etc.) then the initial AMF shall forward the NAS message to the target AMF via (R)AN executing step 7(B) unless the security association has been established between the UE and initial AMF; the Allowed NSSAI, optionally the Partially Allowed NSSAI and the AMF Set are included to enable the (R)AN to select the target AMF as described in clause 6.3.5 of TS 23.501 [2].",
+    "source_sha256": "0f24045c49ddf710fb91e51ec74d070cfd13d1e9bafc07809d7e87eae6a61ce8",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-010",
+    "question": "According to TS 24.501, what is specified about Domain selection for UE originating sessions / calls?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 24.501 §4.3.2, Rel-18]"
+    ],
+    "evidence_excerpt": "When IMS voice is not available over non-3GPP access, if the UE's usage setting is \"voice centric\" and the UE operates in single-registration mode, then:\na)\tif the UE is only registered over non-3GPP access, the UE shall disable the N1 mode capability for non-3GPP access (see subclause 4.9.3); or\nb)\tif the UE is registered over both 3GPP access and non-3GPP access and IMS voice is not available also over 3GPP access, the UE may disable the N1 mode capability for non-3GPP access (see subclause 4.9.3).\nNOTE 2: \tThe UE can register over 3GPP access in another mode, e.g., S1 mode, for voice service, and in this case the UE can keep the N1 mode capability for non-3GPP access enabled.",
+    "source_sha256": "61c7973bbb47db999cbe249526c8542de1856b1bf3e91ee9552c7b14a3ede306",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-011",
+    "question": "According to TS 29.518, what is specified about Retrieve UE Context after successful UE authentication?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 29.518 §5.2.2.2.1.2, Rel-18]"
+    ],
+    "evidence_excerpt": "When a successful UE authentication has been performed after a previous integrity check failure, the NF service consumer (e.g. the target AMF) shall retrieve the UE context by invoking \"transfer\" service operation on the URI of the \"Individual ueContext\" resource identified by UE's SUPI. The same requirements in clause 5.2.2.2.1.1 shall be applied with following modifications:\n1.\tSame as step 1 of figure 5.2.2.2.1.1-1, with following differences:\n-\tThe {ueContextId} in the URI shall be composed using UE's SUPI, and\n-\tThe \"reason\" attribute in request body shall be set to \"MOBI_REG_UE_VALIDATED\", and\n-\tThe request body shall not include registration request message from UE.\n2.\tSame as step 2a of figure 5.2.2.2.1.1-1, with following differences:\n-\tThe (source) AMF shall skip integrity check and shall respond with the status code \"200 OK \"with the UE Context excluding SeafData and including available PDU Session Contexts",
+    "source_sha256": "aa2789dac49d4f52e56fcc9d04277a5122a40fdf4c22faf877a7832f844daae1",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-012",
+    "question": "According to TS 33.501, what is specified about Security Edge Protection Proxy (SEPP)?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 33.501 §4.2.1, Rel-18]"
+    ],
+    "evidence_excerpt": "The 5G System architecture introduces a Security Edge Protection Proxy (SEPP) as an entity sitting at the perimeter of the PLMN for protecting control plane messages.\nThe SEPP enforces inter-PLMN security on the N32 interface.",
+    "source_sha256": "a8ec810ac74e6cfeb2edebc1678c22d66519fa0e26ab7207c72e9682a4cb2eb3",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-013",
+    "question": "According to TS 38.331, what is specified about Signalling radio bearers?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.331 §4.2.2, Rel-18]"
+    ],
+    "evidence_excerpt": "For operation with shared spectrum channel access in FR1, SRB0, SRB1 and SRB3 are assigned with the highest priority Channel Access Priority Class (CAPC), (i.e. CAPC = 1) while CAPC for SRB2 is configurable.\nFor the NR sidelink L2 U2N relay operations not involved in MP, SRB0, SRB1, SRB2 of a L2 U2N Remote UE are not using Uu CCCH/DCCH logical channels. The SRB0, SRB1, SRB2 of a L2 U2N Remote UE are transmitted via the PC5 Relay RLC channels over PC5 and Uu Relay RLC channels over Uu.",
+    "source_sha256": "a3aa4d812e2da4bcda80258f1c4a0edd0942a85a6be76bb29fd2ea7713a5aa39",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-014",
+    "question": "According to TS 38.413, what is specified about Forwards and Backwards Compatibility?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.413 §4.2, Rel-18]"
+    ],
+    "evidence_excerpt": "The forwards and backwards compatibility of the protocol is assured by mechanism where all current and future messages, and IEs or groups of related IEs, include ID and criticality fields that are coded in a standard format that will not be changed in the future. These parts can always be decoded regardless of the standard version.",
+    "source_sha256": "bb3f2fafc849b271a40cb871cb3db4ad477752105a81286540a4e0511032df78",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-015",
+    "question": "According to TS 23.501, what is specified about Data Storage architectures?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.501 §4.2.5, Rel-18]"
+    ],
+    "evidence_excerpt": "As depicted in Figure 4.2.5-1, the 5G System architecture allows any NF to create/read/update/delete its unstructured data in a UDSF (e.g. UE contexts). If such an NF is using UDSF is part of an NF set, then any of the NF instance within this NF set may read/update/delete the unstructured data that was created by this NF. The UDSF belongs to the same PLMN where the network function is located. CP NFs/NF Sets may share a UDSF for storing their respective unstructured data or may each have their own UDSF (e.g. a UDSF may be located close to the respective NF).\nNOTE 1:\tStructured data in this specification refers to data for which the structure is defined in 3GPP specifications. Unstructured data refers to data for which the structure is not defined in 3GPP specifications.\nNOTE 2:\tIf a NF Set has its own UDSF, it is up to UDSF implementation and deployment that only the NF instance within the set can access the data created by another NF instance within the NF set. If a UDSF is shared between several NFs not part of the same set or is shared between several NF sets, it is up to UDSF implementation and deployment to make sure that only NFs that are authorized can access the data. For further information about Guidelines and Principles for Compute-Storage Separation see Annex C.",
+    "source_sha256": "800fb58a2a3a8c3eeac7084497de566fc730808923d8eea61b84d2555360debe",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-016",
+    "question": "According to TS 23.502, what is specified about Registration with Onboarding SNPN?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.502 §4.2.2.2.4, Rel-18]"
+    ],
+    "evidence_excerpt": "This clause specifies how a UE can register to an ON-SNPN for provisioning the UE with SO-SNPN credentials and other information to enable SNPN access as defined in clause 5.30.2.10 of TS 23.501 [2].\nThe Registration procedure for Onboarding SNPN over 3GPP access shall be supported as specified in clause 4.2.2.2.2 with the following changes compared to the steps in the call flow represented in Figure 4.2.2.2.2-1, covering three cases, i.e. when DCS is hosting AAA Server and when DCS is hosting AUSF/UDM and when DCS is not involved, as shown in Figure 4.2.2.2.4-1.\nThe Registration procedure for Onboarding SNPN over untrusted non-3GPP access shall be supported as specified in clause 4.12.2.2. The Registration procedure for Onboarding SNPN over trusted non-3GPP access shall be supported as specified in clause 4.12a.2.2.",
+    "source_sha256": "0f24045c49ddf710fb91e51ec74d070cfd13d1e9bafc07809d7e87eae6a61ce8",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-017",
+    "question": "According to TS 24.501, what is specified about Change of UE's usage setting?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 24.501 §4.3.3, Rel-18]"
+    ],
+    "evidence_excerpt": "If the UE operates in single-registration mode, whenever the UE's usage setting changes, the UE shall execute procedures according to table 4.3.3.1:\nTable 4.3.3.1: Change of UE's usage setting for a UE in single-registration mode",
+    "source_sha256": "61c7973bbb47db999cbe249526c8542de1856b1bf3e91ee9552c7b14a3ede306",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-018",
+    "question": "According to TS 29.518, what is specified about Create UE Context with AMF Relocation?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 29.518 §5.2.2.2.3.2, Rel-18]"
+    ],
+    "evidence_excerpt": "Same requirement of clause 5.2.2.2.3.1 applies, with following modifications:\n1.\tSame as step 1 of clause 5.2.2.2.3.1.\n2.\tThe initial AMF selects a target AMF and perform CreateUeContext procedure (see clause 5.2.2.2.3.1).\n-\tthe request body shall include the information received from the source AMF in step 1, including the serving network, the supported features, etc.\n-\tif the received serving network (from the source AMF) is different from the PLMN of the target AMF, the resource URI in the Location header in 201 Create response shall contain the inter-PLMN API Root.\n3a.\tSame as step 2a of clause 5.2.2.2.3.1, with following modifications:\n-\tthe request body shall contain the UE Context and other information received from the target AMF in step 2.\n- \tthe Location header shall contain the resource URI received in the \"201 Created\" response from target AMF in step 2.\n-\tthe initial AMF shall insert a 3gpp-Sbi-Producer-Id header indicating the target AMF.\n3b.\tSame as step 2b of clause 5.2.2.2.3.1.",
+    "source_sha256": "aa2789dac49d4f52e56fcc9d04277a5122a40fdf4c22faf877a7832f844daae1",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-019",
+    "question": "According to TS 33.501, what is specified about Inter-PLMN UP Security (IPUPS)?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 33.501 §4.2.2, Rel-18]"
+    ],
+    "evidence_excerpt": "The 5G System architecture introduces Inter-PLMN UP Security (IPUPS) at the perimeter of the PLMN for protecting user plane messages.\nThe IPUPS is a functionality of the UPF that enforces GTP-U security on the N9 interface between UPFs of the visited and home PLMNs.\nNOTE: \tIPUPS can be activated with other functionality in a UPF or activated in a UPF that is dedicated to be used for IPUPS functionality (see also TS 23.501 [2], clause 5.8.2.14).",
+    "source_sha256": "a8ec810ac74e6cfeb2edebc1678c22d66519fa0e26ab7207c72e9682a4cb2eb3",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-020",
+    "question": "According to TS 38.331, what is specified about Services provided to upper layers?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.331 §4.3.1, Rel-18]"
+    ],
+    "evidence_excerpt": "The RRC protocol offers the following services to upper layers:\n-\tBroadcast of common control information;\n-\tNotification of UEs in RRC_IDLE, e.g. about a mobile terminating call;\n-\tNotification of UEs about ETWS and/or CMAS;\n-\tTransfer of dedicated signalling;\n-\tBroadcast of positioning assistance data;\n-\tTransfer of application layer measurement configuration and reporting.",
+    "source_sha256": "a3aa4d812e2da4bcda80258f1c4a0edd0942a85a6be76bb29fd2ea7713a5aa39",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-021",
+    "question": "According to TS 38.413, what is specified about Specification Notations?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.413 §4.3, Rel-18]"
+    ],
+    "evidence_excerpt": "Procedure\tWhen referring to an elementary procedure in the specification the Procedure Name is written with the first letters in each word in upper case characters followed by the word \"procedure\", e.g., Procedure Name procedure.",
+    "source_sha256": "bb3f2fafc849b271a40cb871cb3db4ad477752105a81286540a4e0511032df78",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-022",
+    "question": "According to TS 23.501, what is specified about Service-based interfaces?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.501 §4.2.6, Rel-18]"
+    ],
+    "evidence_excerpt": "The 5G System Architecture contains the following service-based interfaces:\nNamf:\tService-based interface exhibited by AMF.\nNsmf:\tService-based interface exhibited by SMF.\nNnef:\tService-based interface exhibited by NEF.\nNpcf:\tService-based interface exhibited by PCF.\nNudm:\tService-based interface exhibited by UDM.\nNaf:\tService-based interface exhibited by AF.\nNnrf:\tService-based interface exhibited by NRF.\nNnsacf:\tService-based interface exhibited by NSACF.\nNnssaaf:\tService-based interface exhibited by NSSAAF.\nNnssf:\tService-based interface exhibited by NSSF.\nNausf:\tService-based interface exhibited by AUSF.\nNudr:\tService-based interface exhibited by UDR.\nNudsf:\tService-based interface exhibited by UDSF.\nN5g-eir:\tService-based interface exhibited by 5G-EIR.\nNnwdaf:\tService-based interface exhibited by NWDAF.\nNchf:\tService-based interface exhibited by CHF.\nNucmf:\tService-based interface exhibited by UCMF.\nNdccf:\tService based interface exhibited by DCCF.\nNmfaf:\tService based interface exhibited by MFAF.\nNadrf:\tService based interface exhibited by ADRF.\nNaanf:\tService-based interface exhibited by AANF.\nNOTE 1:\tThe Service-based interface exhibited by AANF is defined in TS 33.535 [124].\nN5g-ddnmf:\tService-based interface exhibited by 5G DDNMF.\nNmbsmf:\tService-based interface exhibited by MB-SMF.\nNmbsf:\tService-based interface exhibited by MBSF.\nNOTE 2:\tThe Service-based interfaces exhibited by MB-SMF and MBSF are defined in TS 23.247 [129].\nNtsctsf:\tService-based interface exhibited by TSCTSF.\nNbsp:\tService-based interface exhibited by an SBI capable Boostrapping Server Function in GBA.\nNOTE 2:\tThe Service-based interfaces exhibited by an SBI capable Boostrapping Server Function are defined in TS 33.220 [140] and TS 33.223 [141].\nNeasdf:\tService-based interface exhibited by EASDF.\nNOTE 3:\tThe Service-based interfaces exhibited by EADSF is defined in TS 23.548 [130].\nNupf:\tService-based interface exhibited by UPF.",
+    "source_sha256": "800fb58a2a3a8c3eeac7084497de566fc730808923d8eea61b84d2555360debe",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-023",
+    "question": "According to TS 23.502, what is specified about UE-initiated Deregistration?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.502 §4.2.2.3.2, Rel-18]"
+    ],
+    "evidence_excerpt": "7a\t[Conditional] If Unavailability Period Duration is received from the UE and there is \"Loss of Connectivity\" monitoring event subscription for the UE, the AMF triggers \"Loss of Connectivity\" monitoring event report and includes the remaining value of the Unavailability Period Duration.\n8.\t[Conditional] AMF to AN: N2 UE Context Release Request (Cause)\nIf the target access for Deregistration procedure is 3GPP access or both 3GPP access and non-3GPP access and there is N2 signalling connection to NG-RAN, the AMF sends N2 UE Release command to NG-RAN with Cause set to Deregistration to release N2 signalling connection. The details of this step are covered by steps 2 to 4 in the AN Release procedure, as described in clause 4.2.6.\nIf the target access for Deregistration procedure is non-3GPP access or both 3GPP access and non-3GPP access and there is N2 signalling connection to the N3IWF/TNGF/W-AGF, the AMF sends N2 UE Release command to N3IWF/TNGF/W-AGF with Cause set to Deregistration to release N2 signalling connection. The details of this step are covered by steps 2 to 5 in the \"Deregistration procedure for (un)trusted non-3gpp access\", as described in clauses 4.12.3 / 4.12a.3 and in clause 7.2.1 of TS 23.316 [53] for W-5GAN access.",
+    "source_sha256": "0f24045c49ddf710fb91e51ec74d070cfd13d1e9bafc07809d7e87eae6a61ce8",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-024",
+    "question": "According to TS 24.501, what is specified about Change or determination of IMS voice availability?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 24.501 §4.3.4, Rel-18]"
+    ],
+    "evidence_excerpt": "If the UE operates in single-registration mode, whenever the IMS voice availability is determined or changes, the UE shall execute procedures according to table 4.3.4.1:\nTable 4.3.4.1: Change of IMS voice availability for a UE in single-registration mode",
+    "source_sha256": "61c7973bbb47db999cbe249526c8542de1856b1bf3e91ee9552c7b14a3ede306",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-025",
+    "question": "According to TS 29.518, what is specified about Detailed behaviour of the AMF?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 29.518 §5.2.2.3.1.2, Rel-18]"
+    ],
+    "evidence_excerpt": "-\tSame as step 2b of Figure 5.2.2.3.1.1-1, the AMF shall respond with the status code \"403 Forbidden \", if the NF service consumer (e.g. an LMF) is requesting to initiate a positioning procedure towards a PRU (see clause 6.11.2 of TS 23.273 [42]), i.e. the pruInd IE with the value true was included in the request, but the UE is not a valid PRU. The AMF shall set the application error to \"INVALID_PRU\" in POST response body.\n5xx Response Cases:\n-\tSame as step 2b of Figure 5.2.2.3.1.1-1, the AMF shall respond with the status code \"504 Gateway Timeout\", if the UE is currently unreachable (e.g., due to the UE in MICO mode, the UE using extended idle mode DRX or the UE is only registered over Non-3GPP access and its state is CM-IDLE). The AMF shall set the application error as \"UE_NOT_REACHABLE\" in POST response body. If Extended Buffering Support Indication is received in the request, the AMF shall include the Estimated Maximum Waiting time in the response body when the message is rejected due to the UE in MICO mode or the UE using extended idle mode DRX. If the UE is using extended idle mode DRX, after the AMF responded with the status code \"504 Gateway Timeout\", when the AMF determines that the UE is reachable, then the AMF shall page the UE.\n-\tstep 2b of Figure 5.2.2.3.1.1-1, the AMF may respond with the status code \"504 Gateway Timeout\", if the UE is temporarily not responding (e.g., not responding to the paging). The AMF shall set the application error as \"UE_NOT_RESPONDING\" in POST response body. The AMF may provide a retryAfter IE to the NF Service Consumer in order for the NF Service Consumer to throttle sending further N1/N2 Message Transfer request for a short period. When the retryAfter IE is provided, the NF Service Consumer should not initiate new N1/N2 Message Transfer request until the timer expires.",
+    "source_sha256": "aa2789dac49d4f52e56fcc9d04277a5122a40fdf4c22faf877a7832f844daae1",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-026",
+    "question": "According to TS 33.501, what is specified about Security entities in the 5G Core network?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 33.501 §4.3, Rel-18]"
+    ],
+    "evidence_excerpt": "The 5G System architecture introduces the following security entities in the 5G Core network:\nAUSF: \tAUthentication Server Function;\nARPF: \tAuthentication credential Repository and Processing Function;\nSIDF:\t\tSubscription Identifier De-concealing Function;\nSEAF:\t\tSEcurity Anchor Function.",
+    "source_sha256": "a8ec810ac74e6cfeb2edebc1678c22d66519fa0e26ab7207c72e9682a4cb2eb3",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-027",
+    "question": "According to TS 38.331, what is specified about Services expected from lower layers?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.331 §4.3.2, Rel-18]"
+    ],
+    "evidence_excerpt": "In brief, the following are the main services that RRC expects from lower layers:\n-\tIntegrity protection, ciphering and loss-less in-sequence delivery of information without duplication;",
+    "source_sha256": "a3aa4d812e2da4bcda80258f1c4a0edd0942a85a6be76bb29fd2ea7713a5aa39",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-028",
+    "question": "According to TS 38.413, what is specified about NGAP Services?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.413 §5, Rel-18]"
+    ],
+    "evidence_excerpt": "NGAP provides the signalling service between the NG-RAN node and the AMF that is required to fulfil the NGAP functions described in TS 38.410 [3]. NGAP services are divided into two groups:\nNon UE-associated services:\tThey are related to the whole NG interface instance between the NG-RAN node and AMF utilising a non UE-associated signalling connection.\nUE-associated services:\tThey are related to one UE. NGAP functions that provide these services are associated with a UE-associated signalling connection that is maintained for the UE in question.",
+    "source_sha256": "bb3f2fafc849b271a40cb871cb3db4ad477752105a81286540a4e0511032df78",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-029",
+    "question": "According to TS 23.501, what is specified about Requirements on Ta?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.501 §4.2.8.3.2, Rel-18]"
+    ],
+    "evidence_excerpt": "Ta shall be able to\n-\tCarry EAP-5G traffic and user location information before the NWt connection is established between the UE and the TNGF.\n-\tAllow the UE and the TNGF to exchange IP traffic.\nIn deployments where the TNAP does not allocate the local IP addresses to UE(s), Ta shall be able to:\n-\tAllow the UE to request and receive IP configuration from the TNAN (including a local IP address), e.g. with DHCP. This is to allow the UE to use an IP stack to establish a NWt connection between the UE and the TNGF.\nNOTE:\tThe \"local IP address\" is the IP address that allows the UE to contact the TNGF; the entity providing this local IP address is part of TNAN and out of 3GPP scope\nIn this Release of the specification, Ta is not specified.",
+    "source_sha256": "800fb58a2a3a8c3eeac7084497de566fc730808923d8eea61b84d2555360debe",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-030",
+    "question": "According to TS 23.502, what is specified about Network-initiated Deregistration?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.502 §4.2.2.3.3, Rel-18]"
+    ],
+    "evidence_excerpt": "The procedure depicted in Figure 4.2.2.3.3-1 shows Network-initiated Deregistration procedure. The AMF can initiate this procedure for either explicit (e.g. by O&M intervention or if the AMF determines that no S-NSSAI can be provided in the Allowed NSSAI for the UE or the UE's registered PLMN is not allowed to operate in the present UE location or if a disaster condition is no longer being applicable, the AMF initiates Network-initiated Deregistration to trigger the return of UEs to the PLMN that had a Disaster Condition) or implicit (e.g. expiring of Implicit Deregistration timer). The UDM can trigger this procedure for operator-determined purposes (e.g. if a disaster condition is no longer being applicable as specified in clause 5.40.5 of TS 23.501 [2]) to request the removal of a subscriber's RM context and PDU Session(s) of the UE.\nIf the Network-initiated Deregistration procedure is triggered for MBSR IAB-UE that is registered with authorization to act as MBSR, the AMF behaves as described in clause 5.35A.4 of TS 23.501 [2].",
+    "source_sha256": "0f24045c49ddf710fb91e51ec74d070cfd13d1e9bafc07809d7e87eae6a61ce8",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-031",
+    "question": "According to TS 24.501, what is specified about Establishment of 5G NAS security context?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 24.501 §4.4.2.1.1, Rel-18]"
+    ],
+    "evidence_excerpt": "The security parameters for authentication, integrity protection and ciphering are tied together in a 5G NAS security context and identified by a key set identifier (ngKSI). The relationship between the security parameters is defined in 3GPP TS 33.501 [24].\nBefore security can be activated, the AMF and the UE need to establish a 5G NAS security context. Usually, the 5G NAS security context is created as the result of a primary authentication and key agreement procedure between the AMF and the UE. A new 5G NAS security context may also be created during an N1 mode to N1 mode handover. Alternatively, during inter-system change from S1 mode to N1 mode, the AMF not supporting interworking without N26 and the UE operating in single-registration mode may derive a mapped 5G NAS security context from an EPS security context that has been established while the UE was in S1 mode.\nThe 5G NAS security context is taken into use by the UE and the AMF, when the AMF initiates a security mode control procedure, during an N1 mode to N1 mode handover, or during the inter-system change procedure from S1 mode to N1 mode. The 5G NAS security context which has been taken into use by the network most recently is called current 5G NAS security context. This current 5G NAS security context can be of type native or mapped, i.e. originating from a native 5G NAS security context or mapped 5G NAS security context.\nThe key set identifier ngKSI is assigned by the AMF either during the primary authentication and key agreement procedure or, for the mapped 5G NAS security context, during the inter-system change. The ngKSI consists of a value and a type of security context parameter indicating whether a 5G NAS security context is a native 5G NAS security context or a mapped 5G NAS security context. When the 5G NAS security context is a native 5G NAS security context, the ngKSI has the value of KSIAMF, and when the current 5G NAS security context is of type mapped, the ngKSI has the value of KSIASME.",
+    "source_sha256": "61c7973bbb47db999cbe249526c8542de1856b1bf3e91ee9552c7b14a3ede306",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-032",
+    "question": "According to TS 29.518, what is specified about N1N2Transfer Failure Notification?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 29.518 §5.2.2.3.2, Rel-18]"
+    ],
+    "evidence_excerpt": "1.\tIf the NF service consumer had provided a notification URI (see clause 5.2.2.3.1.2), the AMF shall send a POST request to the NF Service Consumer on that Notification URI when the AMF determines that:\n-\tthe paging or NAS Notification has failed;\n-\tthe indicated non-3GPP PDU session is not allowed to move to 3GPP access;\n-\tthe UE has rejected the page as defined in TS 23.501 [2] clause 5.38.4;\n-\tthe delivery of the N1 message fails, e.g. in case the UE is in RRC Inactive and NG-RAN paging was not successful or in case an Xn or N2 handover is being triggered at the NG-RAN\nThe AMF shall include the N1N2MessageTransfer request resource URI returned earlier in the N1N2MessageTransfer response if any (see clause 5.2.2.3.1.2), otherwise a dummy URI (see clause 6.1.6.2.30), in the POST request body. The AMF shall also include a N1/N2 message transfer cause information in the POST request body and set the value as specified in clause 6.1.5.6.3.1.\nThe NF Service Consumer shall delete any stored representation of the N1N2MessageTransfer request resource URI upon receiving this notification.\nThe AMF may also include a \"retryAfter\" IE in the POST request body in order for the NF consumer to throttle sending further N1/N2 Message Transfer request for a short period, e.g. to reduce unnecessary paging to an unresponding UE for a period of time to save the RAN resources.\n2.\tThe NF Service Consumer shall send a response with \"204 No Content\" status code.\nOn failure or redirection, one of the HTTP status codes together with the response body listed Table 6.1.5.6.3.1-2 shall be returned.",
+    "source_sha256": "aa2789dac49d4f52e56fcc9d04277a5122a40fdf4c22faf877a7832f844daae1",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-033",
+    "question": "According to TS 33.501, what is specified about Mitigation of bidding down attacks?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 33.501 §5.1.1, Rel-18]"
+    ],
+    "evidence_excerpt": "An attacker could attempt a bidding down attack by making the UE and the network entities respectively believe that the other side does not support a security feature, even when both sides in fact support that security feature. It shall be ensured that a bidding down attack, in the above sense, can be prevented.",
+    "source_sha256": "a8ec810ac74e6cfeb2edebc1678c22d66519fa0e26ab7207c72e9682a4cb2eb3",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-034",
+    "question": "According to TS 38.331, what is specified about Functions?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.331 §4.4, Rel-18]"
+    ],
+    "evidence_excerpt": "-\tEstablishment/modification/release of measurement configuration (e.g. intra-frequency, inter-frequency and inter- RAT measurements);\n-\tSetup and release of measurement gaps;\n-\tMeasurement reporting.\n-\tConfiguration of BAP entity and BH RLC channels for the support of IAB-node.\n-\tConfiguration of SRAP entity and Uu/PC5 Relay RLC channels for the support of L2 U2N relay.\n-\tConfiguration of SRAP entity and PC5 Relay RLC channels for the support of L2 U2U relay operation.\n-\tOther functions including e.g. generic protocol error handling, transfer of dedicated NAS information, transfer of UE radio access capability information.\n-\tSupport of self-configuration and self-optimisation.\n-\tSupport of measurement logging and reporting for network performance optimisation, as specified in TS 37.320 [61];\n-\tSupport of transfer of application layer measurement configuration and reporting.\n-\tConfiguration of side control information for NCR-node.",
+    "source_sha256": "a3aa4d812e2da4bcda80258f1c4a0edd0942a85a6be76bb29fd2ea7713a5aa39",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-035",
+    "question": "According to TS 38.413, what is specified about Services Expected from Signalling Transport?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 38.413 §6, Rel-18]"
+    ],
+    "evidence_excerpt": "The signalling connection shall provide in sequence delivery of NGAP messages. NGAP shall be notified if the signalling connection breaks.",
+    "source_sha256": "bb3f2fafc849b271a40cb871cb3db4ad477752105a81286540a4e0511032df78",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-036",
+    "question": "According to TS 23.501, what is specified about Architecture Reference Model for Wireline Access network?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.501 §4.2.8.4, Rel-18]"
+    ],
+    "evidence_excerpt": "The 5G-RG can be connected to 5GC via W-5GAN, NG RAN or via both accesses.\nNOTE 1:\tThe reference architecture in figure 4.2.8.4-1 only shows the architecture and the network functions directly connected to Wireline 5G Access Network and other parts of the architecture are the same as defined in clause 4.2.\nNOTE 2:\tThe reference architecture in figure 4.2.8.4-1 supports service based interfaces for AMF, SMF and other NFs not represented in the figure.\nNOTE 3:\tThe two N2 instances in Figure 4.2.8.4-1 apply to a single AMF for a 5G-RG which is simultaneously connected to the same 5G Core Network over 3GPP access and Wireline 5G Access Network.\nNOTE 4\tThe two N3 instances in Figure 4.2.8. 4-1 may apply to different UPFs when different PDU Sessions are established over 3GPP access and Wireline 5G Access Network.",
+    "source_sha256": "800fb58a2a3a8c3eeac7084497de566fc730808923d8eea61b84d2555360debe",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-037",
+    "question": "According to TS 23.502, what is specified about UE Triggered Service Request?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 23.502 §4.2.3.2, Rel-18]"
+    ],
+    "evidence_excerpt": "For any Service Request, the AMF responds with a Service Accept message to synchronize PDU Session status between UE and network, if necessary. The AMF responds with a Service Reject message to UE, if the Service Request cannot be accepted by network. The AMF may steer the UE from 5GC by rejecting the Service Request. The AMF should take into account the Preferred and Supported Network Behaviour (see clause 5.31.2 of TS 23.501 [2]) and availability of EPC to the UE before steering the UE from 5GC. The Service Reject message may include an indication or cause code requesting the UE to perform Registration procedure.\nFor this procedure, the impacted SMF and UPF, if any, are all under control of the PLMN serving the UE, e.g. in Home Routed roaming case the SMF and UPF in HPLMN are not involved if V-SMF relocation is not triggered.\nFor Service Request due to user data, network may take further actions if User Plane connection activation is not successful.\nThe procedure in this clause 4.2.3.2 is applicable to the scenarios with or without intermediate UPF and with or without intermediate UPF reselection.\nIf the UE initiates Service Request procedures via non-3GPP Access, functions defined in clause 4.12.4.1 are applied.\nThe User Plane of all PDU Sessions with redundant I-UPFs or with redundant N3/N9 tunnels for URLLC shall be activated during the Service Request procedure if the UE in CM-IDLE state initiates the Service Request procedure from 3GPP access. If the redundant I-UPFs are to be added/replaced/removed, the N4 Session procedure to manage the I-UPF is done for each I-UPF in steps 6c, 6d,7a, 7b, 8a, 8b, 9, 10, 17a,17b, 20a, 20b, 21a,21b, 22a and 22b of the figure 4.2.3.2-1. If the redundant N3/N9 tunnels are used for URLLC and the I-UPF is to be added/replaced/removed, the N4 Session procedure to update the tunnel is done for each N3/N9 tunnel in steps 6c, 6d, 7a, 7b, 8a, 8b, 9, 10, 17a, 17b. 20a, 20b, 21a and 21b of the figure 4.2.3.2-1.",
+    "source_sha256": "0f24045c49ddf710fb91e51ec74d070cfd13d1e9bafc07809d7e87eae6a61ce8",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-038",
+    "question": "According to TS 24.501, what is specified about UE leaving state 5GMM-DEREGISTERED?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 24.501 §4.4.2.1.2, Rel-18]"
+    ],
+    "evidence_excerpt": "If the UE is capable of registration over a single access only, the UE shall mark the 5G NAS security context on the USIM or in the non-volatile memory as invalid when the UE initiates an initial registration procedure as described in subclause 5.5.1.2 or when the UE leaves state 5GMM-DEREGISTERED for any other state except 5GMM-NULL.\nIf the UE is capable of registration over both 3GPP access and non-3GPP access and was last registered on the same PLMN over both 3GPP access and the non-3GPP access, the UE in the state 5GMM-DEREGISTERED over both 3GPP access and non-3GPP access shall mark the 5G NAS security contexts in record 1 of the 3GPP access and the non-3GPP access on the USIM or in the non-volatile memory as invalid when the UE initiates an initial registration procedure over either 3GPP access or non-3GPP access as described in subclause 5.5.1.2 or when the UE leaves state 5GMM-DEREGISTERED for any other state except 5GMM-NULL over either 3GPP access or non-3GPP access.",
+    "source_sha256": "61c7973bbb47db999cbe249526c8542de1856b1bf3e91ee9552c7b14a3ede306",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-039",
+    "question": "According to TS 29.518, what is specified about Using N1MessageNotify in the Registration with AMF Re-allocation Procedure?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 29.518 §5.2.2.3.5.2, Rel-18]"
+    ],
+    "evidence_excerpt": "In the Registration with AMF re-allocation procedure, the N1MessageNotify service operation is invoked by a NF Service Producer, i.e. an Initial AMF, towards a NF Service Consumer, e.g. the target AMF, which is selected to serve the UE, by the initial AMF.\nThe requirements specified in clause 5.2.2.3.5.1 shall apply with the following modifications:\n1.\tThe initial AMF discovers the NF Service Consumer (e.g. the target AMF) from the NRF, and fetch N1 Notification URI from the default notification subscription registered with \"N1_MESSAGE\" notification type and \"5GMM\" N1 message class (See Table 6.2.6.2.3-1 and Table 6.2.6.2.4-1 of TS 29.510 [29].\nNOTE: The alternate AMF is expected to have registered a callback URI with the NRF.\n2.\tSame as step 1 of Figure 5.2.2.3.5.1-1, the request content shall include the following information in the HTTP POST Request message body:\n-\tRAN NGAP ID and initial AMF name (the information enabling (R)AN to identify the N2 terminating point);\n-\tRAN identity, e.g. RAN Node Id, RAN N2 IPv4/v6 address;\n-\tInformation from RAN, e.g. User Location, RRC Establishment Cause and UE Context Request;\n-\tthe N1 message, which shall be the complete Registration Request message in clear text if the UE has a valid NAS security context, or as the one contained in the NAS message container IE in the Security Mode Complete message as specified in clause 4.2.2.2.3 of TS 23.502 [2];\n-\tthe UE's SUPI and MM Context;\n-\tthe Allowed NSSAI and if available the partially Allowed NSSAI, together with the corresponding NSI IDs (if network slicing is used and the initial AMF has obtained).",
+    "source_sha256": "aa2789dac49d4f52e56fcc9d04277a5122a40fdf4c22faf877a7832f844daae1",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-040",
+    "question": "According to TS 33.501, what is specified about Requirements on 5GC and NG-RAN related to keys?",
+    "answerable": true,
+    "release": 18,
+    "expected_citations": [
+      "[TS 33.501 §5.1.3, Rel-18]"
+    ],
+    "evidence_excerpt": "The 5GC and NG-RAN shall allow for use of encryption and integrity protection algorithms for AS and NAS protection having keys of length 128 bits. The network interfaces shall support the transport of 256 bit keys.\nThe keys used for UP, NAS and AS protection shall be dependent on the algorithm with which they are used.",
+    "source_sha256": "a8ec810ac74e6cfeb2edebc1678c22d66519fa0e26ab7207c72e9682a4cb2eb3",
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-041",
+    "question": "What does Release 18 specify for commercial 7G launch dates?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-042",
+    "question": "Which AMF administrator password is mandated by TS 23.501?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-043",
+    "question": "What quantum teleportation procedure is required for registration?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-044",
+    "question": "Which handset case color is required by the 5G System architecture?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-045",
+    "question": "What stock investment does TS 23.501 recommend to operators?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-046",
+    "question": "Which restaurant must an NG-RAN operator use?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-047",
+    "question": "What is the private authentication key of a deployed AUSF?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-048",
+    "question": "How many satellites are orbiting Mars according to TS 23.501?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-049",
+    "question": "Who will win the next telecommunications industry award?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  },
+  {
+    "id": "real-050",
+    "question": "What weather forecast is defined for network slicing?",
+    "answerable": false,
+    "expected_citations": [],
+    "audit": {
+      "status": "pending",
+      "auditor": "",
+      "timestamp": ""
+    }
+  }
+]

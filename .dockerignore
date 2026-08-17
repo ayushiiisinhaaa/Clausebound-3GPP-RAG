@@ -1,0 +1,16 @@
+.git
+.venv
+.uv-cache
+.uv-python
+.models
+__pycache__
+*.pyc
+corpus/3gpp/archives
+corpus/3gpp/documents
+corpus/**/*.doc
+corpus/**/*.docx
+corpus/**/*.zip
+.pytest_cache
+.runlogs
+.tmp
+tests

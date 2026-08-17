@@ -1,0 +1,19 @@
+{
+  "document": "rel-18/23501-ic0.docx",
+  "document_manifest_sha256": "800fb58a2a3a8c3eeac7084497de566fc730808923d8eea61b84d2555360debe",
+  "figures": {
+    "4.2.3-1": {
+      "relationship_id": "rId19",
+      "embedded_path": "word/media/image3.emf",
+      "embedded_sha256": "a6a65354aa9e65faa9ba6129782e016c6fe210087428ab8b7d74339f8f453651",
+      "chunk_id": "a018e6d3e833803462de"
+    },
+    "4.2.3-2": {
+      "relationship_id": "rId21",
+      "embedded_path": "word/media/image4.emf",
+      "embedded_sha256": "cbb852fdb6e831241dcb3ac61f16ab15963fa7ea25e1854c14a34850f60d6ddc",
+      "chunk_id": "bd67d9f42849afe79909"
+    }
+  },
+  "method": "Local rasterization of the official embedded EMF previews followed by topology transcription; each statement is limited to labels and connections visible in the corresponding figure."
+}
